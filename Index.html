@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Melany 💚</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #7CFC00;
+      --green-dim: rgba(124,252,0,0.15);
+      --green-glow: rgba(124,252,0,0.4);
+      --dark: #080f0f;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(124,252,0,0.2);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--dark);
+      color: #e8f5e8;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── FONDO ── */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(124,252,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124,252,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .bg-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-blob-1 {
+      width: 600px; height: 600px;
+      background: rgba(124,252,0,0.07);
+      top: -200px; left: -200px;
+    }
+    .bg-blob-2 {
+      width: 400px; height: 400px;
+      background: rgba(0,200,100,0.06);
+      bottom: 10%; right: -100px;
+    }
+
+    /* ── PARTÍCULAS ── */
+    .particles { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+    .particles span {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: var(--green);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float 12s linear infinite;
+      bottom: -20px;
+    }
+    @keyframes float {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.2; }
+      100% { transform: translateY(-110vh) translateX(40px); opacity: 0; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero-title span {
+      color: var(--green);
+      text-shadow: 0 0 60px var(--green-glow);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 50px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+    .hero-photo-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 34px;
+      border: 1px solid var(--border);
+      animation: pulse-ring 3s ease-in-out infinite;
+    }
+    .hero-photo-ring-2 {
+      inset: -24px;
+      animation-delay: 1s;
+      border-color: rgba(124,252,0,0.08);
+    }
+
+    @keyframes pulse-ring {
+      0%,100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.03); opacity: 0.5; }
+    }
+
+    .hero-photo {
+      width: 280px;
+      border-radius: 28px;
+      border: 2px solid var(--border);
+      box-shadow: 0 0 60px rgba(124,252,0,0.2), 0 30px 80px rgba(0,0,0,0.6);
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .hero-photo:hover { transform: scale(1.03) rotate(1deg); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SCROLL HINT ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(124,252,0,0.6), transparent);
+      animation: scroll-anim 2s ease-in-out infinite;
+    }
+    @keyframes scroll-anim {
+      0%,100% { transform: scaleY(1); opacity: 1; }
+      50%      { transform: scaleY(0.5); opacity: 0.4; }
+    }
+
+    /* ── SECCIONES ── */
+    .section {
+      position: relative;
+      z-index: 1;
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto 100px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 40px;
+    }
+
+    /* ── BOTÓN DE FRASES ── */
+    .frase-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .frase-box::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem;
+      color: var(--green);
+      opacity: 0.06;
+      position: absolute;
+      top: -20px; left: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    #frase-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-style: italic;
+      color: #fff;
+      line-height: 1.7;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    #frase-text.fade-out {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .btn-frase {
+      margin-top: 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: var(--green);
+      color: #000;
+      border: none;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.02em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-frase::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.3);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .btn-frase:hover::after { transform: scaleX(1); }
+
+    .btn-frase:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(124,252,0,0.4);
+    }
+
+    .btn-frase:active { transform: scale(0.97); }
+
+    /* ── CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--green), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(124,252,0,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(124,252,0,0.1);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-emoji {
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .card p {
+      font-size: 0.97rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.8);
+    }
+
+    /* ── GALERÍA ── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── MUSIC ── */
+    .music-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 50px 40px;
+      text-align: center;
+      backdrop-filter: blur(20px);
+    }
+
+    .music-emoji {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      display: block;
+      animation: bounce 2.5s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    .music-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .btn-music {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .btn-music:hover {
+      background: var(--green);
+      color: #000;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 40px rgba(124,252,0,0.35);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.05em;
+    }
+
+    footer .footer-heart {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: pulse-heart 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-heart {
+      0%,100% { transform: scale(1); }
+      50%      { transform: scale(1.2); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--green);
+      margin: 0 0 50px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fondo -->
+  <div class="bg-grid"></div>
+  <div class="bg-blob bg-blob-1"></div>
+  <div class="bg-blob bg-blob-2"></div>
+
+  <!-- Partículas -->
+  <div class="particles">
+    <span style="left:5%;  animation-delay:0s;  animation-duration:14s;"></span>
+    <span style="left:15%; animation-delay:3s;  animation-duration:11s;"></span>
+    <span style="left:28%; animation-delay:6s;  animation-duration:13s;"></span>
+    <span style="left:42%; animation-delay:1s;  animation-duration:15s;"></span>
+    <span style="left:55%; animation-delay:8s;  animation-duration:10s;"></span>
+    <span style="left:68%; animation-delay:4s;  animation-duration:12s;"></span>
+    <span style="left:80%; animation-delay:2s;  animation-duration:14s;"></span>
+    <span style="left:92%; animation-delay:7s;  animation-duration:11s;"></span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">💚 para la niña más especial 💚</p>
+    <h1 class="hero-title">Me<span>lany</span></h1>
+    <p class="hero-sub">Una página hecha con todo el cariño del mundo para ti ✨</p>
+
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-ring"></div>
+      <div class="hero-photo-ring hero-photo-ring-2"></div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- FRASES CON BOTÓN -->
+  <div class="section">
+    <p class="section-label">Para ti</p>
+    <h2 class="section-title">Lo que pienso de ti</h2>
+    <div class="divider"></div>
+
+    <div class="frase-box">
+      <p id="frase-text">Desde que te vi entendí que sí existen personas capaces de alegrarte el día con solo una sonrisa 💚</p>
+      <button class="btn-frase" onclick="nuevaFrase()">
+        ✨ Nueva frase para ti
+      </button>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div class="section">
+    <p class="section-label">Más cosas</p>
+    <h2 class="section-title">Por qué eres especial</h2>
+    <div class="divider"></div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-emoji">👀</span>
+        <p>Tienes unos ojos tan lindos que podría perderme viéndolos toda la vida.</p>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🌿</span>
+        <p>Tu color favorito es verde, pero tú haces que cualquier color se vea bonito.</p>
+      </div>
+      <div class="card">
+        <span class="card-emoji">💫</span>
+        <p>Eres ternura, belleza y una sonrisa inolvidable todo en una sola persona.</p>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🎵</span>
+        <p>Si Bad Bunny hiciera una canción sobre alguien especial… seguro tendría tu nombre.</p>
+      </div>
+      <div class="card">
+        <span class="card-emoji">🌙</span>
+        <p>No sé cómo explicarlo, pero desde que apareciste todo se siente más bonito.</p>
+      </div>
+      <div class="card">
+        <span class="card-emoji">⚡</span>
+        <p>Hay personas que llegan y sin querer cambian algo en ti para bien. Tú eres una de esas.</p>
+      </div>
+    </div>
+  </div>
+
+ 
+    </div>
+  </div>
+
+  <!-- MÚSICA -->
+  <div class="section">
+    <p class="section-label">Stitch & Bad Bunny</p>
+    <h2 class="section-title">Tu mundo 💚</h2>
+    <div class="divider"></div>
+
+    <div class="music-card">
+      <span class="music-emoji">🩵🌺👽</span>
+      <p class="music-quote">
+        "Eres esa casualidad bonita que quisiera que nunca terminara."
+      </p>
+      <a class="btn-music" href="https://www.youtube.com/results?search_query=bad+bunny" target="_blank">
+        🎵 Escuchar Bad Bunny
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-heart">💚</span>
+    <p>Hecho con muchísimo cariño para Melany</p>
+  </footer>
+
+  <script>
+    const frases = [
+      "Desde que te vi entendí que sí existen personas capaces de alegrarte el día con solo una sonrisa 💚",
+      "Tienes unos ojos tan lindos que podría perderme viéndolos toda la vida ✨",
+      "No sé cómo explicarlo, pero desde que apareciste todo se siente más bonito 🌿",
+      "Eres la combinación perfecta entre ternura, belleza y una sonrisa que no se olvida 💫",
+      "Si Bad Bunny hiciera una canción sobre alguien especial… seguro tendría tu nombre 🎵",
+      "Tu color favorito es verde, pero sinceramente tú haces que cualquier color se vea bonito 💚",
+      "Hay personas que llegan y sin querer cambian algo en ti para bien. Tú eres de esas ⚡",
+      "Podrías no hacer nada y aun así alegrarle el día a cualquiera con solo estar 🌙",
+      "No necesitas hacer nada especial para ser especial. Ya lo eres por como eres ✨",
+      "Si fuera un día, querría ser el que te hace sonreír sin razón 🍃",
+      "Tu presencia tiene algo que no se puede explicar con palabras, pero se siente mucho 💚",
+      "Eres de esas personas que te dejan pensando en ellas mucho tiempo después de verlas 🌟",
+      "Desde que apareciste en mi radar, todo lo demás se quedó en segundo plano 💚",
+      "Ojalá supieras lo mucho que iluminas cualquier lugar al que llegas ✨",
+      "Si existiera una palabra entre bonita y perfecta, esa te describiría a ti 🍀",
+      "Stitch también te elegiría a ti porque los mejores solo eligen a los mejores 🩵",
+    ];
+
+    let ultimo = 0;
+
+    function nuevaFrase() {
+      const el = document.getElementById('frase-text');
+      el.classList.add('fade-out');
+
+      setTimeout(() => {
+        let idx;
+        do { idx = Math.floor(Math.random() * frases.length); } while (idx === ultimo);
+        ultimo = idx;
+        el.textContent = frases[idx];
+        el.classList.remove('fade-out');
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
